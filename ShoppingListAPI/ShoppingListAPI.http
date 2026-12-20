@@ -1,0 +1,79 @@
+@ShoppingListAPI_HostAddress = http://localhost:5295
+
+GET {{ShoppingListAPI_HostAddress}}/api/shoplists
+Accept: application/json
+
+###
+
+POST {{ShoppingListAPI_HostAddress}}/api/shoplists
+Content-Type: application/json
+
+{
+  "description": "Cumpărături weekend",
+  "date": "2026-12-19T10:00:00"
+}
+
+###
+
+POST {{ShoppingListAPI_HostAddress}}/api/shoplists
+Content-Type: application/json
+
+{
+  "description": "Cumpărături simple",
+  "date": "2026-12-19T10:00:00"
+}
+
+###
+
+POST {{ShoppingListAPI_HostAddress}}/api/shoplists
+Content-Type: application/json
+
+{
+  "description": "Cumpărături complexe",
+  "date": "2026-12-19T10:00:00"
+}
+
+###
+
+# modifica lista cu ID 3 (ID-ul din URL = "id" din corp)
+PUT {{ShoppingListAPI_HostAddress}}/api/shoplists/3
+Content-Type: application/json
+
+{
+  "id": 3,
+  "description": "Cumpărături complexe (modificat)",
+  "date": "2026-12-19T10:00:00"
+}
+
+###
+
+# sterge lista cu ID 1
+DELETE {{ShoppingListAPI_HostAddress}}/api/shoplists/1
+
+###
+
+# descriere goala -> 400 Bad Request
+POST {{ShoppingListAPI_HostAddress}}/api/shoplists
+Content-Type: application/json
+
+{
+  "description": "",
+  "date": "2026-12-19T10:00:00"
+}
+
+###
+
+# Sarcina 1 - cautare
+GET {{ShoppingListAPI_HostAddress}}/api/shoplists/search?text=Cump
+Accept: application/json
+
+###
+
+# Sarcina 2 - trimiteti de doua ori -> a doua oara 409 Conflict
+POST {{ShoppingListAPI_HostAddress}}/api/shoplists
+Content-Type: application/json
+
+{
+  "description": "Lapte si paine",
+  "date": "2026-12-19T10:00:00"
+}
